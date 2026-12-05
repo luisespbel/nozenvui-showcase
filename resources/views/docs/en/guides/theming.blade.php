@@ -88,3 +88,96 @@
     To restyle a single component beyond its tokens, copy it into your app as explained in
     <a href="{{ route('docs.show', 'guides/customizing') }}" wire:navigate>Customizing components</a>.
 </p>
+
+<h2 id="manifest">Web app manifest</h2>
+
+<p>
+    A manifest is JSON, so CSS variables cannot reach it. <code>ThemeColor::of()</code> reads the light and dark values of a token
+    from <code>nozenvui.css</code> and then from your <code>resources/css/nozenvui-theme.css</code>, so your overrides win and the
+    commented-out ones are ignored. An unknown token throws an <code>InvalidArgumentException</code>.
+</p>
+
+<x-docs.code lang="php" filename="routes/web.php">
+    use Nozenvui\Support\ThemeColor;
+
+    Route::get('/manifest.webmanifest', function () {
+        $background = ThemeColor::of('bg')['dark'];
+
+        return response()->json([
+            'name' => config('app.name'),
+            'start_url' => '/',
+            'display' => 'standalone',
+            'background_color' => $background,
+            'theme_color' => $background,
+        ])->header('Content-Type', 'application/manifest+json');
+    });
+</x-docs.code>
+
+<p>
+    Link it from the <code>head</code> slot of your layout with <code>&lt;link rel="manifest" href="/manifest.webmanifest"&gt;</code>.
+    The toolbar of the installed app then follows the theme through the
+    <a href="{{ route('docs.show', 'components/theme') }}#color" wire:navigate><code>theme-color</code> metas</a>.
+</p>
+
+<h2 id="shepherd">Shepherd.js tours</h2>
+
+<p>
+    <code>nozenvui.css</code> styles the classes of <a href="https://shepherdjs.dev">Shepherd.js</a>, so product tours take the
+    theme's tokens, radius and font, in light and dark, with no <code>dark:</code> variants. The library does not depend on
+    Shepherd: install it in your app and import its stylesheet into the <code>base</code> layer. Without that layer, Shepherd's
+    rules beat the library's.
+</p>
+
+<x-docs.code lang="css" filename="resources/css/app.css">
+    @import 'tailwindcss';
+    @import 'shepherd.js/dist/css/shepherd.css' layer(base);
+    @import '../../vendor/luisespbel/nozenvui/resources/css/nozenvui.css';
+</x-docs.code>
+
+<x-docs.code lang="js" filename="resources/js/tour.js">
+    import Shepherd from 'shepherd.js';
+
+    const tour = new Shepherd.Tour({
+        useModalOverlay: true,
+        defaultStepOptions: {
+            cancelIcon: { enabled: true },
+            modalOverlayOpeningPadding: 6,
+            modalOverlayOpeningRadius: 4,
+        },
+    });
+
+    tour.addStep({
+        title: 'Budgets',
+        text: 'Set a <strong>monthly limit</strong> for each category.',
+        attachTo: { element: '#budgets', on: 'bottom' },
+        buttons: [
+            { text: 'Skip', action: tour.cancel, classes: 'shepherd-button-secondary' },
+            { text: 'Next', action: tour.next, classes: 'shepherd-button-primary' },
+        ],
+    });
+
+    tour.start();
+</x-docs.code>
+
+<table>
+    <thead>
+        <tr><th>Classes</th><th>Look</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><code>.shepherd-element</code>, <code>.shepherd-content</code>, <code>.shepherd-arrow</code></td><td>A card with <code>bg-nz-surface</code>, <code>border-nz-border</code> and <code>rounded-nz</code>.</td></tr>
+        <tr><td><code>.shepherd-header</code>, <code>.shepherd-title</code>, <code>.shepherd-cancel-icon</code></td><td>A header on <code>bg-nz-elevated</code>.</td></tr>
+        <tr><td><code>.shepherd-text</code>, <code>.shepherd-footer</code></td><td>Text in <code>text-nz-muted</code>, with <code>&lt;strong&gt;</code> in <code>text-nz-fg</code>.</td></tr>
+        <tr><td><code>.shepherd-button-primary</code>, <code>.shepherd-button-secondary</code></td><td>The <code>accent</code> and <code>outline</code> buttons.</td></tr>
+        <tr><td><code>.shepherd-modal-overlay-container</code></td><td>Dims the page with the <code>overlay</code> token, without Shepherd's own opacity.</td></tr>
+        <tr><td><code>.shepherd-target</code></td><td>A 2&nbsp;px accent outline on the element of the step, with a 16&nbsp;px gap to the card so it does not cover it.</td></tr>
+    </tbody>
+</table>
+
+<ul>
+    <li>Shepherd does not add <code>shepherd-button-primary</code> by itself: set it in <code>classes</code> on the main button.</li>
+    <li>
+        The outline needs an opening around the target of at least 4&nbsp;px: <code>modalOverlayOpeningPadding: 6</code> and
+        <code>modalOverlayOpeningRadius: 4</code>.
+    </li>
+    <li>Shepherd.js is licensed under AGPL-3.0 or a commercial license. Check which one fits your app before installing it.</li>
+</ul>

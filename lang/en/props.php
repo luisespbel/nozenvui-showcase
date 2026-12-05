@@ -257,6 +257,9 @@ return [
         'error' => 'Error message to show instead of the one in the error bag.',
         'showError' => 'Set to `false` to keep the invalid style without the message.',
     ],
+    'theme/color' => [
+        'token' => 'Theme color token for the toolbar: `bg` by default, or any other such as `surface`.',
+    ],
     'theme/toggle' => [
         'size' => 'Icon size in px.',
     ],

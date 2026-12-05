@@ -12,8 +12,14 @@
     <tbody>
         <tr><td><code>close</code></td><td>Cerrar</td><td>Botón de cerrar de <code>modal.panel</code></td></tr>
         <tr><td><code>dismiss</code></td><td>Descartar</td><td>Botones de descartar de <code>alert</code> y <code>toaster</code></td></tr>
+        <tr><td><code>toggle_sidebar</code></td><td>Alternar barra lateral</td><td>Etiqueta de <code>sidebar.trigger</code></td></tr>
+        <tr><td><code>bottom_navigation</code></td><td>Navegación inferior</td><td>Etiqueta de <code>bottom-nav</code></td></tr>
         <tr><td><code>combobox.placeholder</code></td><td>Buscar...</td><td>Placeholder por defecto de <code>combobox</code></td></tr>
         <tr><td><code>combobox.no_results</code></td><td>Sin resultados para</td><td>Lista vacía de <code>combobox</code></td></tr>
+        <tr><td><code>picker.placeholder</code></td><td>Elegir...</td><td>Placeholder por defecto de <code>picker</code></td></tr>
+        <tr><td><code>file_upload.label</code></td><td>Arrastra un archivo o haz clic para elegirlo</td><td>Etiqueta por defecto de <code>file-upload</code></td></tr>
+        <tr><td><code>file_upload.remove</code>, <code>file_upload.uploading</code></td><td>Quitar archivo, Subiendo archivo</td><td>Botón de quitar y barra de progreso de <code>file-upload</code></td></tr>
+        <tr><td><code>file_upload.invalid_type</code></td><td>Tipo de archivo no permitido.</td><td>Archivo soltado que <code>accept</code> rechaza</td></tr>
         <tr><td><code>theme.system</code>, <code>theme.light</code>, <code>theme.dark</code></td><td>Tema del sistema, …</td><td>Etiqueta de <code>theme.toggle</code></td></tr>
     </tbody>
 </table>

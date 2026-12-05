@@ -21,6 +21,39 @@
 
 <x-docs.example name="theme.toggle" />
 
+<h2 id="color">Color de la barra</h2>
+
+<p>
+    <code>&lt;x-nozenv::theme.color /&gt;</code> renderiza dos metas <code>theme-color</code>, una por esquema de color, a partir de
+    un token del tema: <code>bg</code> por defecto. Los navegadores móviles y las web apps instaladas pintan su barra con él, para que
+    combine con la página. Se ve en la interfaz del navegador, no en la página, así que pruébalo en un móvil.
+</p>
+
+<x-docs.code>
+    @verbatim
+        <head>
+            <x-nozenv::theme.script />
+            <x-nozenv::theme.color />
+
+            {{-- Or match a toolbar that sits on a surface --}}
+            <x-nozenv::theme.color token="surface" />
+        </head>
+    @endverbatim
+</x-docs.code>
+
+<p>
+    Los layouts incluidos ya lo añaden después de <code>theme.script</code>. El script mantiene las metas al día con el selector: con
+    un tema <code>light</code> o <code>dark</code> forzado, las dos toman el valor de ese tema, y con <code>system</code> cada una
+    recupera el suyo.
+</p>
+
+<p>
+    Los valores salen de <code>Nozenvui\Support\ThemeColor</code>, que también puedes usar en PHP, por ejemplo en un
+    <a href="{{ route('docs.show', 'guides/theming') }}#manifest" wire:navigate>manifiesto de web app</a>:
+</p>
+
+<x-docs.example name="theme.color" />
+
 <h2 id="api">API de JavaScript</h2>
 
 <p>
@@ -41,4 +74,4 @@
 
 <h2 id="props">Props</h2>
 
-<x-docs.props components="theme.toggle" />
+<x-docs.props :components="['theme.color', 'theme.toggle']" />

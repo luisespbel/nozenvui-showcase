@@ -257,6 +257,9 @@ return [
         'error' => 'Mensaje de error que reemplaza al del error bag.',
         'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
     ],
+    'theme/color' => [
+        'token' => 'Token de color del tema para la barra: `bg` por defecto, o cualquier otro como `surface`.',
+    ],
     'theme/toggle' => [
         'size' => 'Tamaño del icono en px.',
     ],

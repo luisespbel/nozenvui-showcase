@@ -1,6 +1,7 @@
 <p>
     Two complete HTML documents to build pages on. Both set the <code>lang</code> attribute from the app locale, include the
-    <a href="{{ route('docs.show', 'components/theme') }}" wire:navigate>theme script</a> and build the
+    <a href="{{ route('docs.show', 'components/theme') }}" wire:navigate>theme script</a> and the
+    <a href="{{ route('docs.show', 'components/theme') }}#color" wire:navigate><code>theme-color</code> metas</a>, and build the
     <code>&lt;title&gt;</code> as <code>"{title} — {app name}"</code>.
 </p>
 

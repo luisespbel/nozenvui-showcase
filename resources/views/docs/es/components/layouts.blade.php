@@ -1,6 +1,7 @@
 <p>
     Dos documentos HTML completos sobre los que construir páginas. Ambos toman el atributo <code>lang</code> del idioma de la
-    aplicación, incluyen el <a href="{{ route('docs.show', 'components/theme') }}" wire:navigate>script del tema</a> y forman el
+    aplicación, incluyen el <a href="{{ route('docs.show', 'components/theme') }}" wire:navigate>script del tema</a> y las
+    <a href="{{ route('docs.show', 'components/theme') }}#color" wire:navigate>metas <code>theme-color</code></a>, y forman el
     <code>&lt;title&gt;</code> como <code>"{título} — {nombre de la app}"</code>.
 </p>
 
