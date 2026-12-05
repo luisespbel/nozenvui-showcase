@@ -50,3 +50,28 @@ test('toasts demo dispatches toasts and flashes one before redirecting', functio
 
     expect(session('nozenvui.toasts.0.title'))->toBe('Redirected');
 });
+
+test('segmented demo filters by type and switches the view', function () {
+    Livewire::test('demos.segmented')
+        ->assertSee('Rent')
+        ->assertDontSee('Salary')
+        ->set('type', 'income')
+        ->assertSee('Salary')
+        ->assertDontSee('Rent')
+        ->set('view', 'grid')
+        ->assertSeeHtml('sm:grid-cols-3');
+});
+
+test('segmented demo reads the view from the query string', function () {
+    Livewire::withQueryParams(['view' => 'grid'])
+        ->test('demos.segmented')
+        ->assertSet('view', 'grid');
+});
+
+test('picker demo tints the icon tile with the picked color', function () {
+    Livewire::test('demos.picker')
+        ->set('color', 'chart-3')
+        ->set('icon', 'plane')
+        ->assertSeeHtml('text-nz-chart-3')
+        ->assertSee('Saved as');
+});

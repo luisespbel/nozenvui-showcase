@@ -13,6 +13,15 @@
     <code>:variant="$statuses[$service->status]"</code>.
 </p>
 
+<h2 id="chart">Chart colors</h2>
+
+<p>
+    <code>chart-1</code> to <code>chart-5</code> use the chart palette of the theme. They suit labels that users pick themselves,
+    such as tags or categories, where the color carries no status.
+</p>
+
+<x-docs.example name="badge.chart" />
+
 <h2 id="props">Props</h2>
 
 <x-docs.props components="badge" />

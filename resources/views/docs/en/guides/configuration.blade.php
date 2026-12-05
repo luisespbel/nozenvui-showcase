@@ -15,6 +15,7 @@
             'event' => 'toast',
             'session_key' => 'nozenvui.toasts',
             'duration' => 4000,
+            'position' => 'bottom-right',
         ],
 
         'icons' => [
@@ -53,6 +54,7 @@
         <tr><td><code>event</code></td><td>Window event the <a href="{{ route('docs.show', 'components/toaster') }}" wire:navigate>toaster</a> listens to. Also used by <code>$this-&gt;toast()</code>.</td></tr>
         <tr><td><code>session_key</code></td><td>Session key where <code>Toast::flash()</code> stores toasts for the next page.</td></tr>
         <tr><td><code>duration</code></td><td>Milliseconds a toast stays visible when it doesn't set its own <code>duration</code>.</td></tr>
+        <tr><td><code>position</code></td><td>Where toasts appear: <code>top-left</code>, <code>top-center</code>, <code>top-right</code>, <code>bottom-left</code>, <code>bottom-center</code> or <code>bottom-right</code>. The <code>position</code> prop of the toaster overrides it.</td></tr>
     </tbody>
 </table>
 

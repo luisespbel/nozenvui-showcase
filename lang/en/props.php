@@ -24,7 +24,7 @@ return [
         'size' => 'Size of the overflow counter, matching the avatars.',
     ],
     'badge' => [
-        'variant' => '`default`, `success`, `warning`, `error` or `info`.',
+        'variant' => '`default`, `success`, `warning`, `error`, `info`, or `chart-1` to `chart-5` for labels picked by the user.',
     ],
     'bottom-nav/item' => [
         'href' => 'Link URL. Items always render an `<a>`.',
@@ -75,6 +75,10 @@ return [
         'error' => 'Error message to show instead of the one in the error bag.',
         'showError' => 'Set to `false` to keep the invalid style without the message.',
     ],
+    'color-picker' => [
+        'options' => 'Theme color => label: `accent`, `success`, `warning`, `destructive`, `chart-1` to `chart-5`. Other values get a neutral swatch.',
+        'showError' => 'Set to `false` to keep the invalid style without the message.',
+    ],
     'combobox' => [
         'name' => 'Renders a hidden input with this name for classic form submissions.',
         'options' => 'Strings, or arrays with `value` and `label`.',
@@ -112,6 +116,16 @@ return [
         'name' => 'Icon name from the configured Blade Icons set (Lucide by default).',
         'size' => 'Width and height in px.',
     ],
+    'icon-picker' => [
+        'options' => 'Lucide icon name => label.',
+        'color' => 'Tints the grid, with the colors of `icon-tile`.',
+        'showError' => 'Set to `false` to keep the invalid style without the message.',
+    ],
+    'icon-tile' => [
+        'icon' => 'Lucide icon name.',
+        'color' => '`default`, `accent`, `success`, `warning`, `destructive` or `chart-1` to `chart-5`.',
+        'size' => '`sm`, `md` or `lg`.',
+    ],
     'input' => [
         'type' => 'The input `type` attribute.',
         'prefix' => 'Text shown inside the input, before the value.',
@@ -148,11 +162,29 @@ return [
         'icon' => 'Lucide icon name shown before the label.',
         'navigate' => 'Adds `wire:navigate` to the link.',
     ],
+    'picker' => [
+        'name' => 'Adds a hidden input with the selected value, for classic form submissions.',
+        'value' => 'Selected value. Pass it also when binding, so the server renders the selection before hydration.',
+        'columns' => 'Number of columns of the grid. Up and down arrows move by this amount.',
+        'placeholder' => 'Text shown while nothing is selected. Translated by default.',
+        'error' => 'Error message to show instead of the one in the error bag.',
+        'showError' => 'Set to `false` to keep the invalid style without the message.',
+    ],
+    'picker/option' => [
+        'value' => 'Value selected by this option.',
+        'label' => 'Accessible name and tooltip (`title`), since the option usually shows only an icon or a color.',
+    ],
     'radio' => [
         'label' => 'Text next to the radio. The slot can be used instead.',
         'value' => 'The radio value.',
         'checked' => 'Initial checked state (ignored when bound with `wire:model`).',
         'error' => 'Marks the radio as invalid. Render the message once with `<x-nozenv::error>`.',
+    ],
+    'segmented' => [
+        'options' => 'Value => label pairs, one segment each.',
+        'label' => 'Accessible name of the group (`aria-label`).',
+        'name' => 'Name of the radios. Taken from `wire:model` or generated when omitted.',
+        'value' => 'Selected value. Pass it also when binding, so the server renders the selection before hydration.',
     ],
     'select' => [
         'placeholder' => 'Disabled first option shown while nothing is selected.',
@@ -169,6 +201,12 @@ return [
         'badge' => 'Counter or short text shown at the end of the link.',
         'navigate' => 'Adds `wire:navigate` to the link.',
     ],
+    'stat' => [
+        'label' => 'Small uppercase caption.',
+        'value' => 'The figure. The default slot can be used instead, for example for a badge.',
+        'hint' => 'Secondary line under the value.',
+        'color' => 'Color of the value: `default`, `accent`, `success`, `warning` or `destructive`.',
+    ],
     'table' => [
         'striped' => 'Shades even rows.',
     ],
@@ -181,8 +219,16 @@ return [
     'table/row' => [
         'href' => 'Makes the whole row a link to this URL.',
     ],
+    'textarea' => [
+        'rows' => 'Visible lines of text.',
+        'error' => 'Error message to show instead of the one in the error bag.',
+        'showError' => 'Set to `false` to keep the invalid style without the message.',
+    ],
     'theme/toggle' => [
         'size' => 'Icon size in px.',
+    ],
+    'toaster' => [
+        'position' => '`top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` or `bottom-right`. Overrides the `toast.position` config. Unknown values fall back to `bottom-right`.',
     ],
     'user-menu' => [
         'name' => 'Name shown in the trigger and the menu header.',

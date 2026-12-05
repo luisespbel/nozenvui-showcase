@@ -24,7 +24,7 @@ return [
         'size' => 'Tamaño del contador, igual que el de los avatares.',
     ],
     'badge' => [
-        'variant' => '`default`, `success`, `warning`, `error` o `info`.',
+        'variant' => '`default`, `success`, `warning`, `error`, `info`, o `chart-1` a `chart-5` para etiquetas que elige el usuario.',
     ],
     'bottom-nav/item' => [
         'href' => 'URL del enlace. Cada elemento siempre renderiza un `<a>`.',
@@ -75,6 +75,10 @@ return [
         'error' => 'Mensaje de error que reemplaza al del error bag.',
         'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
     ],
+    'color-picker' => [
+        'options' => 'Color del tema => etiqueta: `accent`, `success`, `warning`, `destructive`, `chart-1` a `chart-5`. Otros valores se pintan con una muestra neutra.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
     'combobox' => [
         'name' => 'Renderiza un input oculto con este nombre para formularios clásicos.',
         'options' => 'Textos, o arrays con `value` y `label`.',
@@ -112,6 +116,16 @@ return [
         'name' => 'Nombre del icono en el set de Blade Icons configurado (Lucide por defecto).',
         'size' => 'Ancho y alto en px.',
     ],
+    'icon-picker' => [
+        'options' => 'Nombre de icono de Lucide => etiqueta.',
+        'color' => 'Tiñe la rejilla, con los colores de `icon-tile`.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
+    'icon-tile' => [
+        'icon' => 'Nombre de icono de Lucide.',
+        'color' => '`default`, `accent`, `success`, `warning`, `destructive` o `chart-1` a `chart-5`.',
+        'size' => '`sm`, `md` o `lg`.',
+    ],
     'input' => [
         'type' => 'El atributo `type` del input.',
         'prefix' => 'Texto dentro del input, antes del valor.',
@@ -148,11 +162,29 @@ return [
         'icon' => 'Nombre de icono de Lucide antes del texto.',
         'navigate' => 'Añade `wire:navigate` al enlace.',
     ],
+    'picker' => [
+        'name' => 'Añade un input oculto con el valor elegido, para envíos de formulario clásicos.',
+        'value' => 'Valor elegido. Pásalo también al enlazarlo, para que el servidor pinte la selección antes de hidratar.',
+        'columns' => 'Número de columnas de la rejilla. Las flechas arriba y abajo avanzan esa cantidad.',
+        'placeholder' => 'Texto que se muestra mientras no hay selección. Traducido por defecto.',
+        'error' => 'Mensaje de error que reemplaza al del error bag.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
+    'picker/option' => [
+        'value' => 'Valor que elige esta opción.',
+        'label' => 'Nombre accesible y tooltip (`title`), porque la opción suele mostrar solo un icono o un color.',
+    ],
     'radio' => [
         'label' => 'Texto junto al radio. También puedes usar el slot.',
         'value' => 'El valor del radio.',
         'checked' => 'Estado inicial (se ignora con `wire:model`).',
         'error' => 'Marca el radio como inválido. Muestra el mensaje una sola vez con `<x-nozenv::error>`.',
+    ],
+    'segmented' => [
+        'options' => 'Pares valor => etiqueta, uno por segmento.',
+        'label' => 'Nombre accesible del grupo (`aria-label`).',
+        'name' => 'Nombre de los radios. Sale de `wire:model` o se genera si se omite.',
+        'value' => 'Valor elegido. Pásalo también al enlazarlo, para que el servidor pinte la selección antes de hidratar.',
     ],
     'select' => [
         'placeholder' => 'Primera opción desactivada que se muestra mientras no hay selección.',
@@ -169,6 +201,12 @@ return [
         'badge' => 'Contador o texto corto al final del enlace.',
         'navigate' => 'Añade `wire:navigate` al enlace.',
     ],
+    'stat' => [
+        'label' => 'Rótulo pequeño en mayúsculas.',
+        'value' => 'La cifra. También puedes usar el slot por defecto, por ejemplo para un badge.',
+        'hint' => 'Línea secundaria bajo el valor.',
+        'color' => 'Color del valor: `default`, `accent`, `success`, `warning` o `destructive`.',
+    ],
     'table' => [
         'striped' => 'Sombrea las filas pares.',
     ],
@@ -181,8 +219,16 @@ return [
     'table/row' => [
         'href' => 'Convierte toda la fila en un enlace a esta URL.',
     ],
+    'textarea' => [
+        'rows' => 'Líneas de texto visibles.',
+        'error' => 'Mensaje de error que reemplaza al del error bag.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
     'theme/toggle' => [
         'size' => 'Tamaño del icono en px.',
+    ],
+    'toaster' => [
+        'position' => '`top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` o `bottom-right`. Sobrescribe la config `toast.position`. Un valor desconocido se trata como `bottom-right`.',
     ],
     'user-menu' => [
         'name' => 'Nombre que se muestra en el disparador y en la cabecera del menú.',

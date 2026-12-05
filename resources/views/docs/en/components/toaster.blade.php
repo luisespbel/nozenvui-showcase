@@ -1,5 +1,5 @@
 <p>
-    Short messages that appear in the bottom-right corner and disappear on their own. Place
+    Short messages that appear in a corner of the screen, bottom-right by default, and disappear on their own. Place
     <code>&lt;x-nozenv::toaster /&gt;</code> once in your layout, then trigger toasts from PHP or JavaScript.
 </p>
 
@@ -48,7 +48,37 @@
     <a href="{{ route('docs.show', 'guides/livewire') }}#toasts" wire:navigate>Livewire guide</a>.
 </p>
 
+<h2 id="position">Position</h2>
+
 <p>
-    The event name, the session key and the default duration can be changed in the
-    <a href="{{ route('docs.show', 'guides/configuration') }}" wire:navigate>configuration</a>.
+    <code>position</code> places the toasts in one of six spots. Toasts slide in from the edge they sit on and keep clear of the
+    safe area of notched phones. On narrow screens they are never wider than the screen minus 2&nbsp;rem.
 </p>
+
+<x-docs.example name="toaster.positions" />
+
+<x-docs.code>
+    @verbatim
+        <x-nozenv::toaster position="top-center" />
+    @endverbatim
+</x-docs.code>
+
+<ul>
+    <li>
+        Set it for the whole app with the <code>toast.position</code> config, or per layout with the prop, which wins.
+    </li>
+    <li>
+        With <code>right</code> or <code>responsive</code> <a href="{{ route('docs.show', 'components/modal') }}#sides" wire:navigate>modal panels</a>,
+        <code>bottom-right</code> covers the footer buttons and <code>top-right</code> the close button. <code>top-center</code>
+        avoids both at most widths.
+    </li>
+</ul>
+
+<p>
+    The event name, the session key, the default duration and the position can be changed in the
+    <a href="{{ route('docs.show', 'guides/configuration') }}#toast" wire:navigate>configuration</a>.
+</p>
+
+<h2 id="props">Props</h2>
+
+<x-docs.props components="toaster" />

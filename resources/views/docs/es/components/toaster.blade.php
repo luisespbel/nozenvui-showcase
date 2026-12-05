@@ -1,5 +1,5 @@
 <p>
-    Mensajes breves que aparecen en la esquina inferior derecha y desaparecen solos. Coloca <code>&lt;x-nozenv::toaster /&gt;</code>
+    Mensajes breves que aparecen en una esquina de la pantalla, la inferior derecha por defecto, y desaparecen solos. Coloca <code>&lt;x-nozenv::toaster /&gt;</code>
     una vez en tu layout y lanza toasts desde PHP o JavaScript.
 </p>
 
@@ -48,7 +48,37 @@
     Prueba ambos en la <a href="{{ route('docs.show', 'guides/livewire') }}#toasts" wire:navigate>guía de Livewire</a>.
 </p>
 
+<h2 id="position">Posición</h2>
+
 <p>
-    El nombre del evento, la clave de sesión y la duración por defecto se pueden cambiar en la
-    <a href="{{ route('docs.show', 'guides/configuration') }}" wire:navigate>configuración</a>.
+    <code>position</code> coloca los toasts en uno de seis lugares. Los toasts entran desde el borde en el que están y respetan el
+    safe area de los móviles con notch. En pantallas estrechas nunca miden más que la pantalla menos 2&nbsp;rem.
 </p>
+
+<x-docs.example name="toaster.positions" />
+
+<x-docs.code>
+    @verbatim
+        <x-nozenv::toaster position="top-center" />
+    @endverbatim
+</x-docs.code>
+
+<ul>
+    <li>
+        Fíjala para toda la app con la config <code>toast.position</code>, o por layout con la prop, que tiene prioridad.
+    </li>
+    <li>
+        Con <a href="{{ route('docs.show', 'components/modal') }}#sides" wire:navigate>paneles de modal</a> <code>right</code> o
+        <code>responsive</code>, <code>bottom-right</code> queda encima de los botones del pie y <code>top-right</code> sobre el botón
+        de cerrar. <code>top-center</code> evita ambos en la mayoría de los anchos.
+    </li>
+</ul>
+
+<p>
+    El nombre del evento, la clave de sesión, la duración por defecto y la posición se pueden cambiar en la
+    <a href="{{ route('docs.show', 'guides/configuration') }}#toast" wire:navigate>configuración</a>.
+</p>
+
+<h2 id="props">Props</h2>
+
+<x-docs.props components="toaster" />
