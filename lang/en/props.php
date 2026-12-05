@@ -44,6 +44,20 @@ return [
         'type' => 'The button `type` attribute.',
         'spinner' => '`true` to show a loader while this button\'s `wire:click` runs, or the name of the action/property to watch.',
     ],
+    'calendar' => [
+        'month' => 'Any date in the month to show. Defaults to today.',
+        'weekStart' => 'First day of the week, from `0` (Sunday) to `6` (Saturday). `1` is Monday.',
+    ],
+    'calendar/day' => [
+        'date' => 'The day it represents.',
+        'selected' => 'Highlights the day with the accent color and sets `aria-pressed`.',
+        'today' => 'Outlines the day and sets `aria-current="date"`. Detected from `date` when omitted.',
+        'label' => 'Replaces the full date read by screen readers, so it can say what the day holds.',
+    ],
+    'calendar/marker' => [
+        'icon' => 'Lucide icon name. Use a different icon for each meaning.',
+        'color' => '`default`, `accent`, `success`, `warning`, `destructive` or `chart-1` to `chart-5`.',
+    ],
     'chart/bar' => [
         'data' => 'Single series: values, or `label`/`value` pairs.',
         'series' => 'Several series: `name`, optional `color` and `data`.',
@@ -81,11 +95,14 @@ return [
     ],
     'combobox' => [
         'name' => 'Renders a hidden input with this name for classic form submissions.',
-        'options' => 'Strings, or arrays with `value` and `label`.',
-        'value' => 'Initial value (ignored when bound with `wire:model` or `x-model`).',
+        'options' => 'Strings, `value => label` pairs, or arrays with `value`, `label` and an optional `group`.',
+        'value' => 'Selected value, compared as text. Pass it also when binding, so the server renders the selection.',
         'placeholder' => 'Input placeholder. Defaults to the translated "Search...".',
         'error' => 'Error message to show instead of the one in the error bag.',
         'showError' => 'Set to `false` to keep the invalid style without the message.',
+        'disabled' => 'Disables the input and the button.',
+        'clearable' => 'Shows a button that clears the selection. Set to `false` on required fields.',
+        'emptyValue' => 'Value sent when the selection is cleared. Use `""` for a `string` Livewire property, which cannot hold `null`.',
     ],
     'dropdown/item' => [
         'href' => 'Renders a link. Without it, the item is a button.',

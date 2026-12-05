@@ -16,7 +16,7 @@ class Navigation
         'getting-started' => ['introduction', 'installation', 'setup'],
         'guides' => ['theming', 'livewire', 'customizing', 'configuration', 'localization', 'changelog'],
         'components' => [
-            'alert', 'avatar', 'badge', 'breadcrumb', 'button', 'card',
+            'alert', 'avatar', 'badge', 'breadcrumb', 'button', 'calendar', 'card',
             'charts' => ['chart'],
             'checkbox', 'combobox', 'dropdown', 'empty-state', 'error', 'fab', 'file-upload', 'icon', 'icon-tile', 'input', 'label',
             'layouts' => ['layout'],

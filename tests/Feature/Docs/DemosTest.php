@@ -98,3 +98,19 @@ test('file upload demo rejects files that are too large or of the wrong type', f
     'too large' => ['receipt.pdf', 2048],
     'wrong type' => ['receipt.txt', 10],
 ]);
+
+test('calendar demo moves between months and selects a day', function () {
+    $this->travelTo('2026-01-20');
+
+    Livewire::test('demos.calendar')
+        ->assertSet('month', '2026-01')
+        ->call('previousMonth')
+        ->assertSet('month', '2025-12')
+        ->call('nextMonth')
+        ->call('nextMonth')
+        ->assertSet('month', '2026-02')
+        ->assertSeeHtml('aria-label="28 February 2026, Savings transfer"')
+        ->call('select', '2026-02-14')
+        ->assertSet('selected', '2026-02-14')
+        ->assertSeeText('Selected: 2026-02-14');
+});

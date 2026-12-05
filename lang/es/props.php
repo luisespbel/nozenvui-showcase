@@ -44,6 +44,20 @@ return [
         'type' => 'El atributo `type` del botón.',
         'spinner' => '`true` para mostrar un indicador de carga mientras se ejecuta el `wire:click` del botón, o el nombre de la acción o propiedad a vigilar.',
     ],
+    'calendar' => [
+        'month' => 'Cualquier fecha del mes que se muestra. Hoy por defecto.',
+        'weekStart' => 'Primer día de la semana, de `0` (domingo) a `6` (sábado). `1` es lunes.',
+    ],
+    'calendar/day' => [
+        'date' => 'El día que representa.',
+        'selected' => 'Resalta el día con el color de acento y añade `aria-pressed`.',
+        'today' => 'Marca el contorno del día y añade `aria-current="date"`. Si se omite, se detecta a partir de `date`.',
+        'label' => 'Reemplaza la fecha que leen los lectores de pantalla, para que diga qué contiene el día.',
+    ],
+    'calendar/marker' => [
+        'icon' => 'Nombre de icono de Lucide. Usa un icono distinto para cada significado.',
+        'color' => '`default`, `accent`, `success`, `warning`, `destructive` o `chart-1` a `chart-5`.',
+    ],
     'chart/bar' => [
         'data' => 'Una sola serie: valores, o pares `label`/`value`.',
         'series' => 'Varias series: `name`, `color` opcional y `data`.',
@@ -81,11 +95,14 @@ return [
     ],
     'combobox' => [
         'name' => 'Renderiza un input oculto con este nombre para formularios clásicos.',
-        'options' => 'Textos, o arrays con `value` y `label`.',
-        'value' => 'Valor inicial (se ignora con `wire:model` o `x-model`).',
+        'options' => 'Textos, pares `valor => etiqueta`, o arrays con `value`, `label` y un `group` opcional.',
+        'value' => 'Valor elegido, comparado como texto. Pásalo también al enlazarlo, para que el servidor pinte la selección.',
         'placeholder' => 'Placeholder del input. Por defecto, "Buscar..." traducido.',
         'error' => 'Mensaje de error que reemplaza al del error bag.',
         'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+        'disabled' => 'Desactiva el input y el botón.',
+        'clearable' => 'Muestra un botón que borra la selección. Usa `false` en campos obligatorios.',
+        'emptyValue' => 'Valor que se envía al borrar la selección. Usa `""` para una propiedad `string` de Livewire, que no admite `null`.',
     ],
     'dropdown/item' => [
         'href' => 'Renderiza un enlace. Sin `href`, el elemento es un botón.',

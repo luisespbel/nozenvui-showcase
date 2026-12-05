@@ -25,6 +25,7 @@ return [
         'badge' => 'Badge',
         'breadcrumb' => 'Breadcrumb',
         'button' => 'Button',
+        'calendar' => 'Calendar',
         'card' => 'Card',
         'charts' => 'Charts',
         'checkbox' => 'Checkbox',
