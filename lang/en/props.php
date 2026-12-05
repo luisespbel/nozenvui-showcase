@@ -112,6 +112,16 @@ return [
         'icon' => 'Lucide icon name.',
         'variant' => 'Button variant: `accent`, `default`, `outline`, `ghost` or `destructive`.',
     ],
+    'file-upload' => [
+        'name' => 'Name of the native file input, for classic form submissions.',
+        'accept' => 'Allowed types: MIME types, wildcards such as `image/*` and extensions such as `.pdf`. Also checked on drop.',
+        'label' => 'Text inside the drop area. Translated by default.',
+        'hint' => 'Smaller line under the label, such as the size limit.',
+        'icon' => 'Lucide icon name shown above the label.',
+        'error' => 'Error message to show instead of the one in the error bag.',
+        'showError' => 'Set to `false` to keep the invalid style without the message.',
+        'disabled' => 'Disables picking, dropping and removing files.',
+    ],
     'icon' => [
         'name' => 'Icon name from the configured Blade Icons set (Lucide by default).',
         'size' => 'Width and height in px.',
@@ -173,6 +183,12 @@ return [
     'picker/option' => [
         'value' => 'Value selected by this option.',
         'label' => 'Accessible name and tooltip (`title`), since the option usually shows only an icon or a color.',
+    ],
+    'progress' => [
+        'value' => 'Current value, in the same unit as `max`.',
+        'max' => 'Value of a full bar. With `0` or less, the bar stays empty.',
+        'variant' => 'Bar color: `accent`, `success`, `warning` or `destructive`.',
+        'label' => 'Accessible name (`aria-label`). Without it, pass `aria-labelledby`.',
     ],
     'radio' => [
         'label' => 'Text next to the radio. The slot can be used instead.',

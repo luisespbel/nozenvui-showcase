@@ -18,12 +18,12 @@ class Navigation
         'components' => [
             'alert', 'avatar', 'badge', 'breadcrumb', 'button', 'card',
             'charts' => ['chart'],
-            'checkbox', 'combobox', 'dropdown', 'empty-state', 'error', 'fab', 'icon', 'icon-tile', 'input', 'label',
+            'checkbox', 'combobox', 'dropdown', 'empty-state', 'error', 'fab', 'file-upload', 'icon', 'icon-tile', 'input', 'label',
             'layouts' => ['layout'],
             'modal',
             'navigation' => ['nav', 'sidebar', 'bottom-nav'],
             'picker' => ['picker', 'icon-picker', 'color-picker'],
-            'radio', 'segmented', 'select', 'stat', 'table', 'textarea', 'theme', 'toaster', 'user-menu',
+            'progress', 'radio', 'segmented', 'select', 'stat', 'table', 'textarea', 'theme', 'toaster', 'user-menu',
         ],
     ];
 

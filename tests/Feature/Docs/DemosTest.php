@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Http\UploadedFile;
 use Livewire\Livewire;
 
 test('form demo renders validation errors next to each control', function () {
@@ -75,3 +76,25 @@ test('picker demo tints the icon tile with the picked color', function () {
         ->assertSeeHtml('text-nz-chart-3')
         ->assertSee('Saved as');
 });
+
+test('file upload demo attaches a valid receipt and resets the field', function () {
+    Livewire::test('demos.file-upload')
+        ->set('showReceipt', true)
+        ->set('receipt', UploadedFile::fake()->image('receipt.jpg'))
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertSet('receipt', null)
+        ->assertSet('showReceipt', false)
+        ->assertDispatched('toast', message: 'Receipt receipt.jpg attached.', type: 'success');
+});
+
+test('file upload demo rejects files that are too large or of the wrong type', function (string $name, int $kilobytes) {
+    Livewire::test('demos.file-upload')
+        ->set('receipt', UploadedFile::fake()->create($name, $kilobytes))
+        ->call('save')
+        ->assertHasErrors('receipt')
+        ->assertSeeHtml('aria-invalid="true"');
+})->with([
+    'too large' => ['receipt.pdf', 2048],
+    'wrong type' => ['receipt.txt', 10],
+]);

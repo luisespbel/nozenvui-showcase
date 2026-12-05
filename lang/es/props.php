@@ -112,6 +112,16 @@ return [
         'icon' => 'Nombre de icono de Lucide.',
         'variant' => 'Variante del botón: `accent`, `default`, `outline`, `ghost` o `destructive`.',
     ],
+    'file-upload' => [
+        'name' => 'Nombre del input de archivo nativo, para envíos de formulario clásicos.',
+        'accept' => 'Tipos permitidos: tipos MIME, comodines como `image/*` y extensiones como `.pdf`. También se comprueba al soltar.',
+        'label' => 'Texto dentro de la zona de arrastre. Traducido por defecto.',
+        'hint' => 'Línea más pequeña bajo la etiqueta, como el límite de tamaño.',
+        'icon' => 'Nombre de icono de Lucide sobre la etiqueta.',
+        'error' => 'Mensaje de error que reemplaza al del error bag.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+        'disabled' => 'Impide elegir, soltar y quitar archivos.',
+    ],
     'icon' => [
         'name' => 'Nombre del icono en el set de Blade Icons configurado (Lucide por defecto).',
         'size' => 'Ancho y alto en px.',
@@ -173,6 +183,12 @@ return [
     'picker/option' => [
         'value' => 'Valor que elige esta opción.',
         'label' => 'Nombre accesible y tooltip (`title`), porque la opción suele mostrar solo un icono o un color.',
+    ],
+    'progress' => [
+        'value' => 'Valor actual, en la misma unidad que `max`.',
+        'max' => 'Valor de la barra llena. Con `0` o menos, la barra se queda vacía.',
+        'variant' => 'Color de la barra: `accent`, `success`, `warning` o `destructive`.',
+        'label' => 'Nombre accesible (`aria-label`). Sin ella, pasa `aria-labelledby`.',
     ],
     'radio' => [
         'label' => 'Texto junto al radio. También puedes usar el slot.',
