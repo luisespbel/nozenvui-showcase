@@ -8,7 +8,7 @@ A Laravel app that serves as the bilingual (English/Spanish) usage wiki of [`lui
 
 ## Setup
 
-The package is installed from the sibling checkout through a symlinked path repository, so changes in `../nozenvui` show up immediately:
+Clone this repository next to a checkout of the package (`../nozenvui`). The package is installed from that sibling checkout through a symlinked path repository, so changes in `../nozenvui` show up immediately:
 
 ```json
 "repositories": [
