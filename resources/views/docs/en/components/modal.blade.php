@@ -20,6 +20,28 @@
 
 <x-docs.example name="modal.form" />
 
+<h2 id="sides">Sides</h2>
+
+<p>
+    <code>side</code> decides where the panel appears: <code>center</code> (the default), <code>right</code> (a slide-over),
+    <code>bottom</code> (a bottom sheet) or <code>responsive</code>. Open each one: the body scrolls on its own and the header and
+    footer stay in place.
+</p>
+
+<x-docs.example name="modal.sides" />
+
+<ul>
+    <li>
+        <code>responsive</code> is a bottom sheet below <code>lg</code> and a slide-over from <code>lg</code> up, with a single panel:
+        no need to render two and hide one.
+    </li>
+    <li>
+        <code>size</code> limits the width on every side. A <code>bottom</code> sheet stays centered on wide screens and is at most
+        85&nbsp;% of the screen tall.
+    </li>
+    <li>In <code>right</code>, <code>bottom</code> and <code>responsive</code> panels, <code>modal.body</code> scrolls by itself.</li>
+</ul>
+
 <h2 id="controlling">Opening it from code</h2>
 
 <p>

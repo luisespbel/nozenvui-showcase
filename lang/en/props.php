@@ -26,6 +26,12 @@ return [
     'badge' => [
         'variant' => '`default`, `success`, `warning`, `error` or `info`.',
     ],
+    'bottom-nav/item' => [
+        'href' => 'Link URL. Items always render an `<a>`.',
+        'icon' => 'Lucide icon name shown above the label.',
+        'active' => 'Highlights the item. When omitted, it is detected by comparing the exact current URL.',
+        'navigate' => 'Adds `wire:navigate` to the link.',
+    ],
     'breadcrumb/item' => [
         'href' => 'Link URL. Items without `href` render as plain text.',
         'active' => 'Marks the current page (`aria-current="page"`) and disables the link.',
@@ -88,9 +94,19 @@ return [
         'align' => 'Horizontal alignment with the trigger: `left` or `right`.',
         'side' => 'Opens `bottom` (below) or `top` (above) the trigger.',
     ],
+    'empty-state' => [
+        'icon' => 'Lucide icon name shown above the title.',
+        'title' => 'Short heading, such as "No expenses yet".',
+        'description' => 'One or two sentences under the title. The default slot holds the actions.',
+    ],
     'error' => [
         'for' => 'Field name to read the first message from the error bag.',
         'message' => 'Message to show instead of the error bag.',
+    ],
+    'fab' => [
+        'label' => 'Accessible name of the button (its `aria-label`). Required, because the button only shows an icon.',
+        'icon' => 'Lucide icon name.',
+        'variant' => 'Button variant: `accent`, `default`, `outline`, `ghost` or `destructive`.',
     ],
     'icon' => [
         'name' => 'Icon name from the configured Blade Icons set (Lucide by default).',
@@ -119,6 +135,7 @@ return [
     'modal/panel' => [
         'title' => 'Header title. Also adds the close button and the dialog label.',
         'size' => 'Maximum width: `sm`, `md`, `lg` or `xl`.',
+        'side' => 'Where the panel appears: `center`, `right` (slide-over), `bottom` (bottom sheet) or `responsive` (bottom sheet below `lg`, slide-over from `lg`). Unknown values fall back to `center`.',
     ],
     'nav/brand' => [
         'href' => 'Link URL.',

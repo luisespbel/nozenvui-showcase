@@ -15,7 +15,7 @@
     </x-slot:head>
 
     <x-slot:sidebar>
-        <x-nozenv::sidebar class="overflow-y-auto">
+        <x-nozenv::sidebar>
             <div class="h-12 shrink-0 flex items-center gap-2 px-4 border-b border-nz-border">
                 <x-nozenv::nav.brand :href="route('docs.show')" icon="terminal" navigate>nozenvui</x-nozenv::nav.brand>
                 @if($version)
@@ -37,9 +37,9 @@
 
     <x-slot:nav>
         <x-nozenv::nav>
-            <x-nozenv::button variant="ghost" size="sm" x-on:click="sidebarOpen = !sidebarOpen" :aria-label="__('docs.ui.toggle_sidebar')">
+            <x-nozenv::sidebar.trigger>
                 <x-nozenv::icon name="panel-left" />
-            </x-nozenv::button>
+            </x-nozenv::sidebar.trigger>
 
             <x-nozenv::breadcrumb class="hidden sm:flex">
                 <x-nozenv::breadcrumb.item>{{ $page->sectionTitle() }}</x-nozenv::breadcrumb.item>

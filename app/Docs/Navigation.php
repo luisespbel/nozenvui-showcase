@@ -18,10 +18,10 @@ class Navigation
         'components' => [
             'alert', 'avatar', 'badge', 'breadcrumb', 'button', 'card',
             'charts' => ['chart'],
-            'checkbox', 'combobox', 'dropdown', 'error', 'icon', 'input', 'label',
+            'checkbox', 'combobox', 'dropdown', 'empty-state', 'error', 'fab', 'icon', 'input', 'label',
             'layouts' => ['layout'],
             'modal',
-            'navigation' => ['nav', 'sidebar'],
+            'navigation' => ['nav', 'sidebar', 'bottom-nav'],
             'radio', 'select', 'table', 'theme', 'toaster', 'user-menu',
         ],
     ];

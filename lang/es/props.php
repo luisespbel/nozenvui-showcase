@@ -26,6 +26,12 @@ return [
     'badge' => [
         'variant' => '`default`, `success`, `warning`, `error` o `info`.',
     ],
+    'bottom-nav/item' => [
+        'href' => 'URL del enlace. Cada elemento siempre renderiza un `<a>`.',
+        'icon' => 'Nombre de icono de Lucide sobre la etiqueta.',
+        'active' => 'Resalta el elemento. Si se omite, se detecta comparando la URL actual exacta.',
+        'navigate' => 'Añade `wire:navigate` al enlace.',
+    ],
     'breadcrumb/item' => [
         'href' => 'URL del enlace. Sin `href`, el elemento es texto plano.',
         'active' => 'Marca la página actual (`aria-current="page"`) y desactiva el enlace.',
@@ -88,9 +94,19 @@ return [
         'align' => 'Alineación horizontal respecto al disparador: `left` o `right`.',
         'side' => 'Se abre `bottom` (debajo) o `top` (encima) del disparador.',
     ],
+    'empty-state' => [
+        'icon' => 'Nombre de icono de Lucide sobre el título.',
+        'title' => 'Encabezado corto, como "Aún no hay gastos".',
+        'description' => 'Una o dos frases bajo el título. El slot por defecto contiene las acciones.',
+    ],
     'error' => [
         'for' => 'Nombre del campo del que se lee el primer mensaje del error bag.',
         'message' => 'Mensaje que reemplaza al del error bag.',
+    ],
+    'fab' => [
+        'label' => 'Nombre accesible del botón (su `aria-label`). Es obligatoria, porque el botón solo muestra un icono.',
+        'icon' => 'Nombre de icono de Lucide.',
+        'variant' => 'Variante del botón: `accent`, `default`, `outline`, `ghost` o `destructive`.',
     ],
     'icon' => [
         'name' => 'Nombre del icono en el set de Blade Icons configurado (Lucide por defecto).',
@@ -119,6 +135,7 @@ return [
     'modal/panel' => [
         'title' => 'Título de la cabecera. También añade el botón de cerrar y la etiqueta del diálogo.',
         'size' => 'Ancho máximo: `sm`, `md`, `lg` o `xl`.',
+        'side' => 'Dónde aparece el panel: `center`, `right` (panel lateral), `bottom` (hoja inferior) o `responsive` (hoja inferior bajo `lg` y panel lateral desde `lg`). Un valor desconocido se trata como `center`.',
     ],
     'nav/brand' => [
         'href' => 'URL del enlace.',

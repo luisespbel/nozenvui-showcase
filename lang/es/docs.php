@@ -30,7 +30,9 @@ return [
         'checkbox' => 'Checkbox',
         'combobox' => 'Combobox',
         'dropdown' => 'Dropdown',
+        'empty-state' => 'Estado vacío',
         'error' => 'Error',
+        'fab' => 'Botón flotante',
         'icon' => 'Icon',
         'input' => 'Input',
         'label' => 'Label',
@@ -58,7 +60,6 @@ return [
     ],
 
     'ui' => [
-        'toggle_sidebar' => 'Mostrar u ocultar la barra lateral',
         'language' => 'Idioma',
         'github' => 'Repositorio en GitHub',
         'search' => 'Buscar',

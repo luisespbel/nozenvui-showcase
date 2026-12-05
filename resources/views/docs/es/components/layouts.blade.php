@@ -9,8 +9,9 @@
 <p>
     Una barra lateral, una barra superior y un área principal con scroll. En pantallas grandes la barra lateral está abierta; en
     pantallas pequeñas se desliza sobre el contenido con un fondo oscuro. El layout expone la variable de Alpine
-    <code>sidebarOpen</code> a todo lo que contiene, así que un botón de la barra superior puede abrirla y cerrarla. Esta wiki está
-    construida sobre él.
+    <code>sidebarOpen</code> a todo lo que contiene, así que un
+    <a href="{{ route('docs.show', 'components/navigation') }}#trigger" wire:navigate><code>sidebar.trigger</code></a> en la barra
+    superior puede abrirla y cerrarla. Esta wiki está construida sobre él.
 </p>
 
 <x-docs.code>
@@ -31,9 +32,7 @@
 
             <x-slot:nav>
                 <x-nozenv::nav>
-                    <x-nozenv::button variant="ghost" size="sm" x-on:click="sidebarOpen = !sidebarOpen" aria-label="Toggle sidebar">
-                        <x-nozenv::icon name="panel-left" />
-                    </x-nozenv::button>
+                    <x-nozenv::sidebar.trigger />
                     <div class="flex-1"></div>
                     <x-nozenv::theme.toggle />
                 </x-nozenv::nav>
@@ -58,9 +57,47 @@
         <tr><td><code>sidebar</code></td><td>Normalmente una <a href="{{ route('docs.show', 'components/navigation') }}#sidebar" wire:navigate>barra lateral</a>. Omítelo en páginas sin ella.</td></tr>
         <tr><td><code>nav</code></td><td>Barra superior, normalmente un <code>nav</code>.</td></tr>
         <tr><td>default</td><td>Contenido de la página, dentro de un <code>&lt;main&gt;</code> con scroll. No tiene padding, así que añade el tuyo.</td></tr>
+        <tr><td><code>bottom</code></td><td>Debajo de <code>&lt;main&gt;</code>, con padding para el safe area: normalmente un <a href="{{ route('docs.show', 'components/navigation') }}#bottom-nav" wire:navigate>bottom-nav</a>.</td></tr>
         <tr><td><code>scripts</code></td><td>Final del <code>&lt;body&gt;</code>: el toaster y <code>@@livewireScripts</code>.</td></tr>
     </tbody>
 </table>
+
+<h2 id="mobile">En móviles</h2>
+
+<ul>
+    <li>
+        El layout mide <code>100dvh</code> de alto, así que las barras de los navegadores móviles no tapan el final de la página.
+    </li>
+    <li>
+        Bajo <code>lg</code>, el cajón abierto se cierra con <kbd>Escape</kbd> y bloquea el scroll de la página y de
+        <code>&lt;main&gt;</code>. En escritorio no hace ninguna de las dos cosas.
+    </li>
+    <li>
+        El slot <code>bottom</code> queda bajo <code>&lt;main&gt;</code>. Cuando lo usas, la meta del viewport añade
+        <code>viewport-fit=cover</code> y el slot recibe un padding de <code>env(safe-area-inset-bottom)</code>, para que la barra no
+        choque con el indicador de inicio de los móviles con notch.
+    </li>
+</ul>
+
+<x-docs.code>
+    @verbatim
+        <x-nozenv::layout.app title="Budgets">
+            ...
+
+            <x-slot:bottom>
+                <x-nozenv::bottom-nav>
+                    <x-nozenv::bottom-nav.item href="/" icon="house">Home</x-nozenv::bottom-nav.item>
+                    <x-nozenv::bottom-nav.item href="/budgets" icon="piggy-bank">Budgets</x-nozenv::bottom-nav.item>
+                </x-nozenv::bottom-nav>
+            </x-slot:bottom>
+        </x-nozenv::layout.app>
+    @endverbatim
+</x-docs.code>
+
+<x-nozenv::alert class="docs-note">
+    El <code>bottom-nav</code> se queda abajo porque ocupa su propio sitio en el layout, no porque sea <code>fixed</code>. Fuera de
+    <code>layout.app</code>, posiciónalo y añade el padding del safe area tú mismo.
+</x-nozenv::alert>
 
 <h2 id="auth">Layout de autenticación</h2>
 

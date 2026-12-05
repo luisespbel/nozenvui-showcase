@@ -21,6 +21,28 @@
 
 <x-docs.example name="modal.form" />
 
+<h2 id="sides">Lados</h2>
+
+<p>
+    <code>side</code> decide dónde aparece el panel: <code>center</code> (por defecto), <code>right</code> (un panel lateral),
+    <code>bottom</code> (una hoja inferior) o <code>responsive</code>. Abre cada uno: el cuerpo hace scroll por su cuenta y la
+    cabecera y el pie se quedan fijos.
+</p>
+
+<x-docs.example name="modal.sides" />
+
+<ul>
+    <li>
+        <code>responsive</code> es una hoja inferior bajo <code>lg</code> y un panel lateral desde <code>lg</code>, con un solo panel:
+        no hace falta renderizar dos y ocultar uno.
+    </li>
+    <li>
+        <code>size</code> limita el ancho en todos los lados. Una hoja <code>bottom</code> queda centrada en pantallas anchas y mide
+        como máximo el 85&nbsp;% del alto de la pantalla.
+    </li>
+    <li>En los paneles <code>right</code>, <code>bottom</code> y <code>responsive</code>, <code>modal.body</code> hace scroll por su cuenta.</li>
+</ul>
+
 <h2 id="controlling">Abrirlo desde código</h2>
 
 <p>
