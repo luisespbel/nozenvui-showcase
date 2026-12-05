@@ -1,0 +1,1 @@
+<livewire:demos.loading />

@@ -1,0 +1,52 @@
+<?php
+
+use Livewire\Livewire;
+
+test('form demo renders validation errors next to each control', function () {
+    Livewire::test('demos.form-validation')
+        ->call('save')
+        ->assertHasErrors(['name', 'email', 'region', 'country', 'plan', 'terms'])
+        ->assertSee('The name field is required.')
+        ->assertSee('The plan field is required.')
+        ->assertSee('The terms field must be accepted.')
+        ->assertSeeHtml('aria-invalid="true"');
+});
+
+test('form demo saves a valid profile and shows a toast', function () {
+    Livewire::test('demos.form-validation')
+        ->set('name', 'Ada Lovelace')
+        ->set('email', 'ada@example.com')
+        ->set('region', 'mx')
+        ->set('country', 'Mexico')
+        ->set('plan', 'pro')
+        ->set('terms', true)
+        ->call('save')
+        ->assertHasNoErrors()
+        ->assertDispatched('toast', message: 'Profile for Ada Lovelace saved.', type: 'success');
+});
+
+test('form demo sets the combobox value from the server', function () {
+    Livewire::test('demos.form-validation')
+        ->call('setCountryFromServer')
+        ->assertSet('country', 'Mexico');
+});
+
+test('modals demo opens a named modal and closes the bound one', function () {
+    Livewire::test('demos.modals')
+        ->call('openInvite')
+        ->assertDispatched('nozenvui-modal-open', name: 'invite')
+        ->set('showDelete', true)
+        ->call('delete')
+        ->assertSet('showDelete', false)
+        ->assertDispatched('toast', type: 'error');
+});
+
+test('toasts demo dispatches toasts and flashes one before redirecting', function () {
+    Livewire::test('demos.toasts')
+        ->call('notify', 'warning')
+        ->assertDispatched('toast', type: 'warning')
+        ->call('saveAndRedirect')
+        ->assertRedirect(route('docs.show', 'guides/livewire'));
+
+    expect(session('nozenvui.toasts.0.title'))->toBe('Redirected');
+});

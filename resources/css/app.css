@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@import '../../vendor/luisespbel/nozenvui/resources/css/nozenvui.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/*
+| Wiki prose. Rules target direct children of the article only, so live
+| examples rendered inside it keep the components' own styles.
+*/
+@layer components {
+    .docs-prose {
+        @apply font-nz text-sm leading-relaxed text-nz-muted;
+
+        & > * + * {
+            @apply mt-4;
+        }
+
+        & > h2 {
+            @apply mt-12 scroll-mt-20 border-b border-nz-border pb-2 text-base text-nz-fg;
+        }
+
+        & > h3 {
+            @apply mt-8 scroll-mt-20 text-sm text-nz-fg;
+        }
+
+        & > ul {
+            @apply list-disc space-y-1 pl-5 marker:text-nz-faint;
+        }
+
+        & > ol {
+            @apply list-decimal space-y-1 pl-5 marker:text-nz-faint;
+        }
+
+        & > :is(p, ul, ol, table, h2, h3, .docs-note) {
+            & a:not([class]) {
+                @apply text-nz-accent underline decoration-nz-accent/30 underline-offset-2 hover:decoration-nz-accent;
+            }
+
+            & strong {
+                @apply font-semibold text-nz-fg;
+            }
+
+            & code {
+                @apply rounded-nz border border-nz-border bg-nz-elevated/60 px-1 py-px text-[0.85em] text-nz-fg;
+            }
+
+            & kbd {
+                @apply rounded-nz border border-b-2 border-nz-border-strong bg-nz-surface px-1 text-[0.85em] text-nz-fg;
+            }
+        }
+
+        & > table {
+            @apply w-full border-collapse text-left text-xs;
+
+            & th {
+                @apply border-b border-nz-border px-3 py-2 font-normal uppercase tracking-widest text-nz-subtle;
+            }
+
+            & td {
+                @apply border-b border-nz-border/60 px-3 py-2 align-top;
+            }
+        }
+    }
+}
+
+/* Phiki code blocks: transparent background, dark palette from CSS variables. */
+.phiki {
+    @apply overflow-x-auto p-4 text-[13px] leading-relaxed;
+    background-color: transparent !important;
+}
+
+.dark .phiki,
+.dark .phiki span {
+    color: var(--phiki-dark-color) !important;
+}

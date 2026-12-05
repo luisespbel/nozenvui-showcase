@@ -1,0 +1,178 @@
+<?php
+
+/*
+| Descripciones de las props para la wiki, por componente ("modal/panel" para
+| <x-nozenv::modal.panel>) y nombre de la prop tal como aparece en su @props.
+*/
+
+return [
+    'alert' => [
+        'variant' => 'Color e icono por defecto: `info`, `success`, `warning`, `error`.',
+        'title' => 'Primera línea en negrita sobre el mensaje.',
+        'icon' => 'Nombre de icono de Lucide que reemplaza al de la variante.',
+        'dismissible' => 'Añade un botón para cerrar la alerta.',
+    ],
+    'avatar' => [
+        'src' => 'URL de la imagen. Si está vacía, se muestran las iniciales.',
+        'name' => 'Nombre completo; se usa como texto `alt` y para calcular las iniciales.',
+        'size' => '`xs`, `sm`, `md`, `lg` o `xl`.',
+        'initials' => 'Reemplaza las iniciales calculadas a partir de `name`.',
+    ],
+    'avatar/group' => [
+        'limit' => 'Cuántos avatares renderizas en el slot; se usa para calcular el contador.',
+        'total' => 'Número total de personas. Muestra `+N` para las que superan `limit`.',
+        'size' => 'Tamaño del contador, igual que el de los avatares.',
+    ],
+    'badge' => [
+        'variant' => '`default`, `success`, `warning`, `error` o `info`.',
+    ],
+    'breadcrumb/item' => [
+        'href' => 'URL del enlace. Sin `href`, el elemento es texto plano.',
+        'active' => 'Marca la página actual (`aria-current="page"`) y desactiva el enlace.',
+        'icon' => 'Nombre de icono de Lucide antes del texto.',
+        'navigate' => 'Añade `wire:navigate` al enlace.',
+    ],
+    'button' => [
+        'variant' => '`default`, `ghost`, `outline`, `destructive` o `accent`.',
+        'size' => '`sm`, `md` o `lg`.',
+        'type' => 'El atributo `type` del botón.',
+        'spinner' => '`true` para mostrar un indicador de carga mientras se ejecuta el `wire:click` del botón, o el nombre de la acción o propiedad a vigilar.',
+    ],
+    'chart/bar' => [
+        'data' => 'Una sola serie: valores, o pares `label`/`value`.',
+        'series' => 'Varias series: `name`, `color` opcional y `data`.',
+        'labels' => 'Etiquetas del eje X. Por defecto, las de la primera serie.',
+        'height' => 'Alto de la gráfica en px.',
+        'label' => 'Título pequeño sobre la gráfica.',
+        'legend' => 'Nombre en la leyenda para una serie `data`.',
+    ],
+    'chart/donut' => [
+        'value' => 'Valor actual.',
+        'max' => 'Valor que representa el círculo completo.',
+        'label' => 'Texto principal en el centro.',
+        'sublabel' => 'Texto secundario bajo la etiqueta.',
+        'size' => 'Ancho máximo en px.',
+        'stats' => 'Filas `label`/`value` bajo la gráfica.',
+    ],
+    'chart/line' => [
+        'data' => 'Una sola serie: valores, o pares `label`/`value`.',
+        'series' => 'Varias series: `name`, `color` opcional y `data`.',
+        'labels' => 'Etiquetas del eje X. Por defecto, las de la primera serie.',
+        'height' => 'Alto de la gráfica en px.',
+        'label' => 'Título pequeño sobre la gráfica.',
+        'legend' => 'Nombre en la leyenda para una serie `data`.',
+        'area' => 'Rellena el área bajo cada línea.',
+    ],
+    'checkbox' => [
+        'label' => 'Texto junto al checkbox. También puedes usar el slot.',
+        'checked' => 'Estado inicial (se ignora con `wire:model`).',
+        'error' => 'Mensaje de error que reemplaza al del error bag.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
+    'combobox' => [
+        'name' => 'Renderiza un input oculto con este nombre para formularios clásicos.',
+        'options' => 'Textos, o arrays con `value` y `label`.',
+        'value' => 'Valor inicial (se ignora con `wire:model` o `x-model`).',
+        'placeholder' => 'Placeholder del input. Por defecto, "Buscar..." traducido.',
+        'error' => 'Mensaje de error que reemplaza al del error bag.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
+    'dropdown/item' => [
+        'href' => 'Renderiza un enlace. Sin `href`, el elemento es un botón.',
+        'icon' => 'Nombre de icono de Lucide antes del texto.',
+        'destructive' => 'Usa el color destructivo.',
+        'type' => 'El atributo `type` del botón cuando no hay `href`.',
+        'navigate' => 'Añade `wire:navigate` al enlace.',
+    ],
+    'dropdown/menu' => [
+        'align' => 'Alineación horizontal respecto al disparador: `left` o `right`.',
+        'side' => 'Se abre `bottom` (debajo) o `top` (encima) del disparador.',
+    ],
+    'error' => [
+        'for' => 'Nombre del campo del que se lee el primer mensaje del error bag.',
+        'message' => 'Mensaje que reemplaza al del error bag.',
+    ],
+    'icon' => [
+        'name' => 'Nombre del icono en el set de Blade Icons configurado (Lucide por defecto).',
+        'size' => 'Ancho y alto en px.',
+    ],
+    'input' => [
+        'type' => 'El atributo `type` del input.',
+        'prefix' => 'Texto dentro del input, antes del valor.',
+        'suffix' => 'Texto dentro del input, después del valor.',
+        'error' => 'Mensaje de error que reemplaza al del error bag.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
+    'label' => [
+        'for' => 'El `id` del campo al que corresponde.',
+        'required' => 'Muestra una marca de campo obligatorio.',
+    ],
+    'layout/app' => [
+        'title' => 'Título de la página, antepuesto al nombre de la app en `<title>`.',
+    ],
+    'layout/auth' => [
+        'title' => 'Título de la página, antepuesto al nombre de la app en `<title>`.',
+    ],
+    'modal' => [
+        'name' => 'Permite abrir y cerrar el modal con los eventos `nozenvui-modal-open` y `nozenvui-modal-close`.',
+    ],
+    'modal/panel' => [
+        'title' => 'Título de la cabecera. También añade el botón de cerrar y la etiqueta del diálogo.',
+        'size' => 'Ancho máximo: `sm`, `md`, `lg` o `xl`.',
+    ],
+    'nav/brand' => [
+        'href' => 'URL del enlace.',
+        'icon' => 'Nombre de icono de Lucide antes del nombre.',
+        'navigate' => 'Añade `wire:navigate` al enlace.',
+    ],
+    'nav/link' => [
+        'href' => 'URL del enlace.',
+        'active' => 'Resalta el enlace. Si se omite, se detecta a partir de la URL actual.',
+        'icon' => 'Nombre de icono de Lucide antes del texto.',
+        'navigate' => 'Añade `wire:navigate` al enlace.',
+    ],
+    'radio' => [
+        'label' => 'Texto junto al radio. También puedes usar el slot.',
+        'value' => 'El valor del radio.',
+        'checked' => 'Estado inicial (se ignora con `wire:model`).',
+        'error' => 'Marca el radio como inválido. Muestra el mensaje una sola vez con `<x-nozenv::error>`.',
+    ],
+    'select' => [
+        'placeholder' => 'Primera opción desactivada que se muestra mientras no hay selección.',
+        'error' => 'Mensaje de error que reemplaza al del error bag.',
+        'showError' => '`false` para mantener el estilo de error sin mostrar el mensaje.',
+    ],
+    'sidebar/group' => [
+        'label' => 'Encabezado pequeño sobre los enlaces.',
+    ],
+    'sidebar/link' => [
+        'href' => 'URL del enlace.',
+        'icon' => 'Nombre de icono de Lucide antes del texto.',
+        'active' => 'Resalta el enlace. Si se omite, se detecta a partir de la URL actual.',
+        'badge' => 'Contador o texto corto al final del enlace.',
+        'navigate' => 'Añade `wire:navigate` al enlace.',
+    ],
+    'table' => [
+        'striped' => 'Sombrea las filas pares.',
+    ],
+    'table/cell' => [
+        'align' => '`left`, `center` o `right`.',
+    ],
+    'table/head' => [
+        'align' => '`left`, `center` o `right`.',
+    ],
+    'table/row' => [
+        'href' => 'Convierte toda la fila en un enlace a esta URL.',
+    ],
+    'theme/toggle' => [
+        'size' => 'Tamaño del icono en px.',
+    ],
+    'user-menu' => [
+        'name' => 'Nombre que se muestra en el disparador y en la cabecera del menú.',
+        'email' => 'Email bajo el nombre en la cabecera del menú.',
+        'avatar' => 'URL de la imagen del avatar. Si está vacía, se muestran las iniciales.',
+        'initials' => 'Reemplaza las iniciales calculadas a partir de `name`.',
+        'align' => 'Alineación del menú: `left` o `right`.',
+        'side' => 'Se abre `bottom` o `top`.',
+    ],
+];
